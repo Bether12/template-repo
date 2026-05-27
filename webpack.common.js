@@ -11,12 +11,25 @@ export default {
     },
     plugins: [
         new HtmlWebpackPlugin({
+            template: './src/index.html',
             title: 'Production',
         }),
     ],
+    modules: {
+        rules: [
+            {
+                test: /\.css$/i,
+                use: ['style-loader', 'css-loader']
+            },
+            {
+                test: /\.(png|svg|jpg|jpeg|gif)$/i,
+                type: 'asset/resource'
+            }
+        ],
+    },
     output: {
         filename: 'main.js',
         path: path.resolve(__dirname, 'dist'),
-    clean: true,
+        clean: true,
     },
 };
